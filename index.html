@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Car - تأجير السيارات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --black: #0a0a0a;
+            --dark: #1a1a1a;
+            --gray: #777777;
+            --gray-light: #e5e5e5;
+            --white: #ffffff;
+            --off-white: #f9f9f9;
+            --whatsapp: #25d366;
+            --whatsapp-dark: #128c7e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--white);
+            color: var(--black);
+            line-height: 1.7;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255,255,255,0.98);
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            height: 50px;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--black);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: var(--gray);
+        }
+
+        .nav-whatsapp {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--whatsapp);
+            color: var(--white) !important;
+            padding: 9px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+
+        .nav-whatsapp:hover {
+            background: var(--whatsapp-dark);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 25px 80px;
+            position: relative;
+            background: var(--white);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            border: 1px solid var(--gray-light);
+            border-radius: 50%;
+            animation: rotate 60s linear infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 5%;
+            right: -5%;
+            width: 300px;
+            height: 300px;
+            border: 1px solid var(--gray-light);
+            border-radius: 50%;
+            animation: rotate 40s linear infinite reverse;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 span {
+            color: var(--gray);
+            font-weight: 400;
+            font-size: 1.5rem;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .hero p {
+            color: var(--gray);
+            font-size: 1.05rem;
+            max-width: 450px;
+            margin: 0 auto 30px;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--black);
+            color: var(--white);
+            padding: 14px 32px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: background 0.2s;
+            border: none;
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .hero-cta:hover {
+            background: var(--dark);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            color: var(--gray);
+            font-size: 0.8rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* ===== CARS SECTION ===== */
+        .cars-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 25px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .section-header p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .car-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--gray-light);
+            transition: box-shadow 0.3s, transform 0.3s;
+            cursor: pointer;
+        }
+
+        .car-card:hover {
+            box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+        }
+
+        .car-image-wrap {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .car-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .car-card:hover .car-image {
+            transform: scale(1.08);
+        }
+
+        .car-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--black);
+            color: var(--white);
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .car-info {
+            padding: 22px;
+        }
+
+        .car-name {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 3px;
+        }
+
+        .car-category {
+            color: var(--gray);
+            font-size: 0.85rem;
+            margin-bottom: 14px;
+        }
+
+        .car-price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 5px;
+            margin-bottom: 16px;
+        }
+
+        .price-main {
+            font-size: 1.6rem;
+            font-weight: 800;
+        }
+
+        .price-unit {
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        .car-features-mini {
+            display: flex;
+            gap: 15px;
+            padding-top: 14px;
+            border-top: 1px solid var(--gray-light);
+            margin-bottom: 16px;
+        }
+
+        .feature-mini {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.78rem;
+            color: var(--gray);
+        }
+
+        .btn-details {
+            width: 100%;
+            background: var(--black);
+            color: var(--white);
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-details:hover {
+            background: var(--dark);
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--white);
+            border-radius: 20px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 90vh;
+            overflow: hidden;
+            position: relative;
+            animation: modalIn 0.3s ease;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--white);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 10;
+            transition: all 0.2s;
+        }
+
+        .modal-close:hover {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .modal-scroll {
+            max-height: 90vh;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--black) transparent;
+        }
+
+        .modal-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .modal-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .modal-scroll::-webkit-scrollbar-thumb {
+            background: var(--black);
+            border-radius: 10px;
+        }
+
+        .modal-scroll::-webkit-scrollbar-thumb:hover {
+            background: var(--dark);
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .modal-body {
+            padding: 28px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .modal-title-group h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 3px;
+        }
+
+        .modal-title-group p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .modal-price-pill {
+            background: var(--black);
+            color: var(--white);
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        /* Pricing */
+        .pricing-section-title {
+            font-weight: 800;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            padding-right: 10px;
+            border-right: 3px solid var(--black);
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .pricing-card {
+            border: 1px solid var(--gray-light);
+            border-radius: 14px;
+            padding: 20px 12px;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .pricing-card:hover {
+            border-color: var(--black);
+            transform: translateY(-2px);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--black);
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .pricing-card.featured .period,
+        .pricing-card.featured .per-day,
+        .pricing-card.featured .total-price {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .pricing-card .period {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--gray);
+            margin-bottom: 8px;
+        }
+
+        .pricing-card .amount {
+            font-size: 1.4rem;
+            font-weight: 900;
+            margin-bottom: 4px;
+        }
+
+        .pricing-card .per-day {
+            font-size: 0.8rem;
+            color: var(--gray);
+            font-weight: 600;
+        }
+
+        .pricing-card .total-price {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed var(--gray-light);
+            font-weight: 600;
+        }
+
+        .pricing-card.featured .total-price {
+            border-top-color: rgba(255,255,255,0.2);
+        }
+
+        .save-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: var(--whatsapp);
+            color: var(--white);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.65rem;
+            font-weight: 700;
+        }
+
+        /* Specs */
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .spec-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            background: var(--off-white);
+            border-radius: 10px;
+        }
+
+        .spec-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--black);
+            color: var(--white);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .spec-text {
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .spec-label {
+            color: var(--gray);
+            font-size: 0.75rem;
+        }
+
+        .btn-whatsapp {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            background: var(--whatsapp);
+            color: var(--white);
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 800;
+            transition: background 0.2s;
+            border: none;
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .btn-whatsapp:hover {
+            background: var(--whatsapp-dark);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 50px 25px 25px;
+            text-align: center;
+        }
+
+        .footer-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .footer-desc {
+            opacity: 0.6;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .footer-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--whatsapp);
+            color: var(--white);
+            padding: 12px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: background 0.2s;
+            margin-bottom: 25px;
+        }
+
+        .footer-whatsapp:hover {
+            background: var(--whatsapp-dark);
+        }
+
+        .footer-divider {
+            width: 40px;
+            height: 1px;
+            background: rgba(255,255,255,0.2);
+            margin: 0 auto 15px;
+        }
+
+        .copyright {
+            opacity: 0.4;
+            font-size: 0.8rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .hero h1 span { font-size: 1.2rem; }
+            .nav-links a:not(.nav-whatsapp) { display: none; }
+            .pricing-cards { grid-template-columns: 1fr; }
+            .specs-grid { grid-template-columns: 1fr; }
+            .modal-image { height: 220px; }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <img src="ChatGPT Image Aug 19, 2026, 04_16_15 PM.png" alt="Your Car Logo" class="logo">
+            <nav class="nav-links">
+                <a href="#cars" onclick="event.preventDefault(); document.getElementById('cars').scrollIntoView({behavior:'smooth'})">السيارات</a>
+                <a href="#contact" onclick="event.preventDefault(); document.getElementById('contact').scrollIntoView({behavior:'smooth'})">تواصل معنا</a>
+                <a href="https://wa.me/212626067765" class="nav-whatsapp" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    احجز الآن
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>
+                Your Car
+                <span>تأجير السيارات بثقة</span>
+            </h1>
+            <p>أسطول متنوع من السيارات الحديثة بأسعار تنافسية تناسب جميع احتياجاتك</p>
+            <button class="hero-cta" onclick="document.getElementById('cars').scrollIntoView({behavior:'smooth'})">
+                استعرض السيارات
+                <i class="fas fa-arrow-down"></i>
+            </button>
+        </div>
+        <div class="scroll-indicator">
+            <span>اسحب للأسفل</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Cars Section -->
+    <section class="cars-section" id="cars">
+        <div class="section-header">
+            <h2>أسطول سياراتنا</h2>
+            <p>اختر السيارة المناسبة لك من مجموعتنا المتنوعة</p>
+        </div>
+
+        <div class="cars-grid" id="carsGrid"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <h3 class="footer-title">Your Car</h3>
+        <p class="footer-desc">نحن هنا لنسهل عليك تجربة التنقل بأفضل السيارات وأرقى الخدمات</p>
+        <a href="https://wa.me/212626067765" class="footer-whatsapp" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+            +212 626 067 765
+        </a>
+        <div class="footer-divider"></div>
+        <p class="copyright">© 2026 Your Car. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-scroll">
+                <img src="" alt="" class="modal-image" id="modalImage">
+                <div class="modal-body">
+                    <div class="modal-header">
+                        <div class="modal-title-group">
+                            <h3 id="modalTitle"></h3>
+                            <p id="modalCategory"></p>
+                        </div>
+                        <div class="modal-price-pill" id="modalPricePill"></div>
+                    </div>
+
+                    <div class="pricing-section-title">أسعار التأجير</div>
+                    <div class="pricing-cards" id="pricingCards"></div>
+
+                    <div class="pricing-section-title">المواصفات</div>
+                    <div class="specs-grid" id="specsGrid"></div>
+
+                    <a href="https://wa.me/212626067765" class="btn-whatsapp" target="_blank" id="whatsappLink">
+                        <i class="fab fa-whatsapp"></i>
+                        احجز هذه السيارة عبر الواتساب
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const cars = [
+            {
+                id: 1,
+                name: "BMW X5",
+                category: "SUV فاخرة",
+                image: "3158193.jpg",
+                dailyPrice: 700,
+                weeklyPricePerDay: 550,
+                monthlyPricePerDay: 350,
+                specs: [
+                    { icon: "fa-users", label: "المقاعد", value: "5 ركاب" },
+                    { icon: "fa-suitcase", label: "الحقائب", value: "5 حقائب" },
+                    { icon: "fa-gas-pump", label: "الوقود", value: "بنزين" },
+                    { icon: "fa-cog", label: "الناقل", value: "أوتوماتيك" }
+                ]
+            },
+            {
+                id: 2,
+                name: "Toyota Fortuner",
+                category: "SUV رياضية",
+                image: "toyota-fortuner-2025-prix-maroc-768x526.jpg",
+                dailyPrice: 600,
+                weeklyPricePerDay: 480,
+                monthlyPricePerDay: 300,
+                specs: [
+                    { icon: "fa-users", label: "المقاعد", value: "7 ركاب" },
+                    { icon: "fa-suitcase", label: "الحقائب", value: "4 حقائب" },
+                    { icon: "fa-gas-pump", label: "الوقود", value: "ديزل" },
+                    { icon: "fa-cog", label: "الناقل", value: "أوتوماتيك" }
+                ]
+            },
+            {
+                id: 3,
+                name: "بيجو 308",
+                category: "هاتشباك فاخرة",
+                image: "PEUGEOT-308-2026-Neuve-Maroc-01.jpg",
+                dailyPrice: 450,
+                weeklyPricePerDay: 380,
+                monthlyPricePerDay: 250,
+                specs: [
+                    { icon: "fa-users", label: "المقاعد", value: "5 ركاب" },
+                    { icon: "fa-suitcase", label: "الحقائب", value: "4 حقائب" },
+                    { icon: "fa-gas-pump", label: "الوقود", value: "ديزل" },
+                    { icon: "fa-cog", label: "الناقل", value: "أوتوماتيك" }
+                ]
+            },
+            {
+                id: 4,
+                name: "هيونداي أكسنت",
+                category: "سيدان فاخرة",
+                image: "667db88566b47_2174650.jpeg",
+                dailyPrice: 400,
+                weeklyPricePerDay: 320,
+                monthlyPricePerDay: 220,
+                specs: [
+                    { icon: "fa-users", label: "المقاعد", value: "5 ركاب" },
+                    { icon: "fa-suitcase", label: "الحقائب", value: "3 حقائب" },
+                    { icon: "fa-gas-pump", label: "الوقود", value: "بنزين" },
+                    { icon: "fa-cog", label: "الناقل", value: "أوتوماتيك" }
+                ]
+            },
+            {
+                id: 5,
+                name: "داسيا لوجان",
+                category: "سيدان عائلية",
+                image: "DACIA-Logan-2021-Neuve-Maroc-04.jpg",
+                dailyPrice: 350,
+                weeklyPricePerDay: 280,
+                monthlyPricePerDay: 180,
+                specs: [
+                    { icon: "fa-users", label: "المقاعد", value: "5 ركاب" },
+                    { icon: "fa-suitcase", label: "الحقائب", value: "3 حقائب" },
+                    { icon: "fa-gas-pump", label: "الوقود", value: "بنزين" },
+                    { icon: "fa-cog", label: "الناقل", value: "يدوي" }
+                ]
+            },
+            {
+                id: 6,
+                name: "داسيا سبرينغ",
+                category: "كهربائية اقتصادية",
+                image: "dacia.jpg",
+                dailyPrice: 300,
+                weeklyPricePerDay: 240,
+                monthlyPricePerDay: 150,
+                specs: [
+                    { icon: "fa-users", label: "المقاعد", value: "4 ركاب" },
+                    { icon: "fa-suitcase", label: "الحقائب", value: "2 حقائب" },
+                    { icon: "fa-bolt", label: "الطاقة", value: "كهربائية" },
+                    { icon: "fa-cog", label: "الناقل", value: "أوتوماتيك" }
+                ]
+            }
+        ];
+
+        function formatNumber(num) {
+            return num.toLocaleString('ar-MA');
+        }
+
+        function renderCars() {
+            const grid = document.getElementById('carsGrid');
+            grid.innerHTML = cars.map(car => `
+                <div class="car-card" onclick="openModal(${car.id})">
+                    <div class="car-image-wrap">
+                        <span class="car-badge">متاحة</span>
+                        <img src="${car.image}" alt="${car.name}" class="car-image">
+                    </div>
+                    <div class="car-info">
+                        <h3 class="car-name">${car.name}</h3>
+                        <p class="car-category">${car.category}</p>
+                        <div class="car-price-row">
+                            <span class="price-main">${car.dailyPrice}</span>
+                            <span class="price-unit">درهم / يوم</span>
+                        </div>
+                        <div class="car-features-mini">
+                            <span class="feature-mini"><i class="fas fa-users"></i> ${car.specs[0].value.split(' ')[0]}</span>
+                            <span class="feature-mini"><i class="fas fa-suitcase"></i> ${car.specs[1].value.split(' ')[0]}</span>
+                            <span class="feature-mini"><i class="fas fa-cog"></i> ${car.specs[3].value}</span>
+                        </div>
+                        <button class="btn-details">عرض التفاصيل</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openModal(carId) {
+            const car = cars.find(c => c.id === carId);
+            if (!car) return;
+
+            document.getElementById('modalImage').src = car.image;
+            document.getElementById('modalImage').alt = car.name;
+            document.getElementById('modalTitle').textContent = car.name;
+            document.getElementById('modalCategory').textContent = car.category;
+            document.getElementById('modalPricePill').textContent = `من ${car.dailyPrice} درهم/يوم`;
+
+            const weeklyTotal = car.weeklyPricePerDay * 7;
+            const monthlyTotal = car.monthlyPricePerDay * 30;
+
+            const weeklySave = Math.round(((car.dailyPrice - car.weeklyPricePerDay) / car.dailyPrice) * 100);
+            const monthlySave = Math.round(((car.dailyPrice - car.monthlyPricePerDay) / car.dailyPrice) * 100);
+
+            document.getElementById('pricingCards').innerHTML = `
+                <div class="pricing-card">
+                    <div class="period">يومي</div>
+                    <div class="amount">${car.dailyPrice} درهم</div>
+                    <div class="per-day">لليوم الواحد</div>
+                </div>
+                <div class="pricing-card featured">
+                    <span class="save-badge">وفر ${weeklySave}%</span>
+                    <div class="period">أسبوعي</div>
+                    <div class="amount">${car.weeklyPricePerDay} درهم</div>
+                    <div class="per-day">لليوم الواحد فقط</div>
+                    <div class="total-price">${formatNumber(weeklyTotal)} درهم للأسبوع</div>
+                </div>
+                <div class="pricing-card">
+                    <span class="save-badge">وفر ${monthlySave}%</span>
+                    <div class="period">شهري</div>
+                    <div class="amount">${car.monthlyPricePerDay} درهم</div>
+                    <div class="per-day">لليوم الواحد فقط</div>
+                    <div class="total-price">${formatNumber(monthlyTotal)} درهم للشهر</div>
+                </div>
+            `;
+
+            document.getElementById('specsGrid').innerHTML = car.specs.map(spec => `
+                <div class="spec-item">
+                    <div class="spec-icon"><i class="fas ${spec.icon}"></i></div>
+                    <div>
+                        <div class="spec-label">${spec.label}</div>
+                        <div class="spec-text">${spec.value}</div>
+                    </div>
+                </div>
+            `).join('');
+
+            const message = encodeURIComponent(`مرحباً Your Car، أود الاستفسار عن تأجير سيارة ${car.name}`);
+            document.getElementById('whatsappLink').href = `https://wa.me/212626067765?text=${message}`;
+
+            document.getElementById('modalOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('modalOverlay').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        renderCars();
+    </script>
+</body>
+</html>
